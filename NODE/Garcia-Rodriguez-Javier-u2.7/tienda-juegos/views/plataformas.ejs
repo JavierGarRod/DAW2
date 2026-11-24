@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<h1><%= titulo %></h1>
+<table class="table">
+  <thead class="table-dark">
+    <tr><th>Nombre</th><th>Fabricante</th><th>Año</th></tr>
+  </thead>
+  <tbody>
+    <% arrayPlataformas.forEach(plataforma => { %>
+      <tr>
+        <td><%= plataforma.nombre %></td>
+        <td><%= plataforma.fabricante %></td>
+        <td><%= plataforma.anio %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<%- include('partials/footer') %>
