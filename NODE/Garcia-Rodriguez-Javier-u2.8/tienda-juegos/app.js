@@ -13,9 +13,9 @@ mongoose.connect(process.env.MONGODB_URI)
 app.set('view engine', 'ejs')
 app.set('views', __dirname + '/views')
 
-// ---------- Middlewares (leen formularios y JSON) ----------
-app.use(express.urlencoded({ extended: true }))
-app.use(express.json())
+// ---------- Middlewares (antes de las rutas) ----------
+app.use(express.urlencoded({ extended: true })) // formularios -> req.body
+app.use(express.json()) // JSON (fetch) -> req.body
 
 // ---------- Rutas ----------
 app.use('/', require('./routes/web'))

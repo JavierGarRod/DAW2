@@ -7,7 +7,7 @@
   <p>Total: <%= arrayJuegos.length %> juegos</p>
   <table class="table">
     <thead class="table-dark">
-      <tr><th>Título</th><th>Plataforma</th><th>Precio</th></tr>
+      <tr><th>Título</th><th>Plataforma</th><th>Precio</th><th></th></tr>
     </thead>
     <tbody>
       <% arrayJuegos.forEach(juego => { %>
@@ -15,6 +15,8 @@
           <td><%= juego.titulo %></td>
           <td><%= juego.plataforma %></td>
           <td><%= juego.precio %> €</td>
+          <td><a class="btn btn-warning btn-sm"
+                 href="/juegos/<%= juego.id %>">Ver</a></td>
         </tr>
       <% }) %>
     </tbody>

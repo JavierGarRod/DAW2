@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+<% if (error) { %>
+  <div class="alert alert-danger"><%= mensaje %></div>
+  <a class="btn btn-secondary" href="/juegos">Volver</a>
+<% } else { %>
+  <h1><%= juego.titulo %></h1>
+
+  <form id="editar" data-id="<%= juego.id %>">
+    <input class="form-control my-2" name="titulo"
+           value="<%= juego.titulo %>">
+    <input class="form-control my-2" name="plataforma"
+           value="<%= juego.plataforma %>">
+    <input class="form-control my-2" type="number" step="0.01" name="precio"
+           value="<%= juego.precio %>">
+    <button class="btn btn-warning" type="submit">Guardar cambios</button>
+  </form>
+
+  <hr>
+  <button class="btn btn-danger" id="eliminar"
+          data-id="<%= juego.id %>">Eliminar</button>
+  <a class="btn btn-secondary" href="/juegos">Volver</a>
+<% } %>
+
+<script>
+  // ---------- EDITAR (PUT) ----------
+  const form = document.querySelector('#editar')
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault() // no recargar la página
+    const datos = Object.fromEntries(new FormData(form))
+    const resp = await fetch(`/juegos/${form.dataset.id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(datos)
+    })
+    const res = await resp.json()
+    if (res.estado) window.location.href = '/juegos'
+    else alert(res.mensaje)
+  })
+
+  // ---------- ELIMINAR (DELETE) ----------
+  const btn = document.querySelector('#eliminar')
+  btn?.addEventListener('click', async () => {
+    if (!confirm('¿Seguro que quieres eliminar este juego?')) return
+    const resp = await fetch(`/juegos/${btn.dataset.id}`, { method: 'DELETE' })
+    const res = await resp.json()
+    if (res.estado) window.location.href = '/juegos'
+    else alert(res.mensaje)
+  })
+</script>
+<%- include('partials/footer') %>
