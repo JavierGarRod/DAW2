@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+<h1><%= titulo %></h1>
+
+<% if (error) { %>
+  <div class="alert alert-danger"><%= error %></div>
+<% } %>
+    
+<form action="/peliculas" method="POST">
+  <div class="mb-3">
+    <label for="titulo" class="form-label">Título</label>
+    <input type="text" class="form-control" id="titulo" name="titulo" value="<%= datos.titulo %>">
+  </div>
+  <div class="mb-3">
+    <label for="genero" class="form-label">Género</label>
+    <input type="text" class="form-control" id="genero" name="genero" value="<%= datos.gnero %>">
+  </div>
+  <div class="mb-3">
+    <label for="duracion" class="form-label">Duración (minutos)</label>
+    <input type="number" class="form-control" id="duracion" name="duracion" value="<%= datos.duracion %>">
+  </div>
+  <div class="mb-3">
+    <label for="nota" class="form-label">Nota</label>
+    <input type="number" step="any" class="form-control" id="nota" name="nota" value="<%= datos.nota %>">
+  </div>
+  <button type="submit" class="btn btn-primary">Añadir película</button>
+</form>
+<%- include('partials/footer') %>
