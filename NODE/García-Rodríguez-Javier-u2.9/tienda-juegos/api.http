@@ -1,0 +1,81 @@
+@url = http://localhost:3000/api/juegos
+
+### ===== EJERCICIO 1: LECTURA =====
+
+### Listar todos -> 200 y 6 juegos (el primero, EA Sports FC 26)
+GET {{url}}
+
+### Solo Switch -> 200: Hollow Knight, Mario Kart 8 Deluxe y Zelda
+GET {{url}}?plataforma=Switch
+
+### Precio <= 30 -> 200: Hollow Knight, Minecraft y Stardew Valley
+GET {{url}}?max=30
+
+### Filtros combinados -> 200: solo Stardew Valley
+GET {{url}}?plataforma=PC&max=20
+
+### max no numérico -> 400 "max debe ser un número"
+GET {{url}}?max=abc
+
+### Plataforma sin juegos -> 200 y []
+GET {{url}}?plataforma=Xbox
+
+### Un juego por id -> 200 (PEGA AQUÍ UN _ID REAL DE LA LISTA)
+GET {{url}}/PEGA_AQUI_UN_ID
+
+### Id con formato válido que no existe -> 404 "Juego no encontrado"
+GET {{url}}/6650a1f2c3b4d5e6f7a8b9ff
+
+### Id con formato no válido -> 400 "Id no válido"
+GET {{url}}/abc
+
+### ===== EJERCICIO 2: CREAR, MODIFICAR, BORRAR =====
+
+### Crear Celeste -> 201 con el juego y su _id
+# @name nuevo
+POST {{url}}
+Content-Type: application/json
+
+{ "titulo": "Celeste", "plataforma": "PC", "precio": 19.99 }
+
+### Crear Celeste otra vez -> 400 "Ya existe un juego con ese título"
+POST {{url}}
+Content-Type: application/json
+
+{ "titulo": "Celeste", "plataforma": "PC", "precio": 19.99 }
+
+### Crear Tetris con precio negativo -> 400 "Revisa los datos..." (no se guarda)
+POST {{url}}
+Content-Type: application/json
+
+{ "titulo": "Tetris", "plataforma": "PC", "precio": -5 }
+
+### PUT precio 9.99 -> 200 y precio 9.99 en la respuesta
+PUT {{url}}/{{nuevo.response.body._id}}
+Content-Type: application/json
+
+{ "precio": 9.99 }
+
+### PUT precio -1 -> 400
+PUT {{url}}/{{nuevo.response.body._id}}
+Content-Type: application/json
+
+{ "precio": -1 }
+
+### PUT título repetido -> 400 "Ya existe un juego con ese título"
+PUT {{url}}/{{nuevo.response.body._id}}
+Content-Type: application/json
+
+{ "titulo": "Minecraft" }
+
+### DELETE Celeste -> 204 sin cuerpo
+DELETE {{url}}/{{nuevo.response.body._id}}
+
+### DELETE Celeste otra vez -> 404 "Juego no encontrado"
+DELETE {{url}}/{{nuevo.response.body._id}}
+
+### DELETE con id no válido -> 400 "Id no válido"
+DELETE {{url}}/abc
+
+### Comprobar: otra vez 6 juegos
+GET {{url}}
